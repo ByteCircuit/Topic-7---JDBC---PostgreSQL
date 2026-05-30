@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox xmlns="http://javafx.com/javafx/17"
+      xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="ManagementSystem.Controller"
+      spacing="10"
+      prefWidth="600"
+      prefHeight="480">
+
+    <Label text="Student Management System"/>
+
+    <HBox spacing="10">
+        <Label text="Name:"/>
+        <TextField fx:id="txtName" promptText="Name"/>
+
+        <Label text="Course:"/>
+        <TextField fx:id="txtCourse" promptText="Course"/>
+
+        <Label text="Year Level:"/>
+        <ChoiceBox fx:id="cbYear"/>
+    </HBox>
+
+    <HBox spacing="10">
+        <Button text="Add"    onAction="#addStudent"/>
+        <Button text="Update" onAction="#updateStudent"/>
+        <Button text="Delete" onAction="#deleteStudent"/>
+        <Button text="Clear"  onAction="#clearFields"/>
+    </HBox>
+
+    <TableView fx:id="table" VBox.vgrow="ALWAYS">
+        <columns>
+            <TableColumn fx:id="colId"     text="ID"         prefWidth="50"/>
+            <TableColumn fx:id="colName"   text="Name"       prefWidth="180"/>
+            <TableColumn fx:id="colCourse" text="Course"     prefWidth="150"/>
+            <TableColumn fx:id="colYear"   text="Year Level" prefWidth="120"/>
+        </columns>
+    </TableView>
+
+</VBox>
